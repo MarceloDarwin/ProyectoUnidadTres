@@ -1,0 +1,15 @@
+{
+  "name": "vvs-u3-tdd-carrito",
+  "version": "1.0.0",
+  "description": "Carrito de compras desarrollado mediante TDD para Verificación y Validación de Software.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage --coverage.provider=v8 --coverage.include=src/**"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
+    "vitest": "5.1.2"
+  }
+}
