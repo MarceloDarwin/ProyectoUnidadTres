@@ -376,3 +376,56 @@ undefined
 ### Interpretación
 
 Vitest volvió a importar la clase y ejecutar las ocho pruebas sin errores de sintaxis, configuración ni dependencias. Los cuatro casos de subtotal fallaron porque `calcularSubtotal()` continúa devolviendo `undefined`; los cuatro casos de validación fallaron porque `agregarProducto()` continúa sin lanzar errores. La traza de CP-27 confirma el uso de `/\bID\b/i`. El ajuste no cambia las causas funcionales esperadas y la verificación permanece en RED válido.
+
+## Ciclo 1 — GREEN
+
+- Fecha de ejecución: 2026-11-29 17:33:48 -05:00
+- Commit base: f01221e847f317d72c051060656603cf968e77e0
+- Comando: npm.cmd test -- --reporter=verbose
+- Anonimización: en esta nueva evidencia, la ruta local personal del proyecto se sustituye por `[RUTA_PROYECTO]`. La salida original sin anonimizar se conserva localmente fuera del repositorio.
+
+### Salida de Vitest anonimizada (stdout y stderr)
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza una cantidad igual a cero e identifica la cantidad 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:34:19
+   Duration  204ms (transform 51%, import 31%, worker 10%, tests 7%)
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 8.
+- Pruebas aprobadas: 8.
+- Pruebas fallidas: 0.
+- Archivos de prueba aprobados: 1.
+- Código de salida real de npm: 0.
+- Fallos intermedios: ninguno.
+
+### Interpretación
+
+Vitest importó la clase y aprobó las ocho pruebas sin errores de sintaxis, configuración ni dependencias. La implementación satisface únicamente los comportamientos autorizados del ciclo 1 GREEN.
+
+### Decisiones técnicas
+
+- Los productos se almacenan en un arreglo privado de la instancia.
+- Solo se validan los tres comportamientos cubiertos: ID ausente o vacío, precio negativo y cantidad igual a cero.
+- El subtotal se obtiene mediante una suma general de `precio * cantidad`.
+- Se añade `Number.EPSILON` antes de redondear a dos decimales para resolver el caso `1.005 → 1.01` sin codificar valores específicos.
+- La ruta personal se reemplazó por `[RUTA_PROYECTO]` únicamente en esta evidencia destinada al repositorio; la salida original permanece fuera del repositorio.
