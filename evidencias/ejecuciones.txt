@@ -1,0 +1,378 @@
+# Registro de ejecuciones TDD
+
+## Ciclo 1 — RED
+
+- Fecha de ejecución: 2026-11-29 17:16:09 -05:00
+- Commit base: eabd713f4f71d3255b5246ce131cbb40f4ef0c6e
+- Comando: npm.cmd test -- --reporter=verbose
+
+### Salida original de Vitest (stdout y stderr)
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 5ms
+   → expected undefined to be 5 // Object.is equality
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 1ms
+   → expected undefined to be 8.75 // Object.is equality
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 2ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza una cantidad igual a cero e identifica la cantidad 0ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+   → expected undefined to be +0 // Object.is equality
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+   → expected undefined to be 1.01 // Object.is equality
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+   → expected [Function agregarProducto] to throw an error
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2
+AssertionError: expected undefined to be 5 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected:
+5
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ tests/carrito.test.js:15:22
+     13|
+     14|     // Assert
+     15|     expect(subtotal).toBe(5);
+       |                      ^
+     16|   });
+     17|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos
+AssertionError: expected undefined to be 8.75 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected:
+8.75
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ tests/carrito.test.js:30:22
+     28|
+     29|     // Assert
+     30|     expect(subtotal).toBe(8.75);
+       |                      ^
+     31|   });
+     32|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio
+AssertionError: expected [Function agregarProducto] to throw an error
+System.Management.Automation.RemoteException
+- Expected:
+null
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ tests/carrito.test.js:42:29
+     40|
+     41|     // Assert
+     42|     expect(agregarProducto).toThrow(/precio/i);
+       |                             ^
+     43|   });
+     44|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza una cantidad igual a cero e identifica la cantidad
+AssertionError: expected [Function agregarProducto] to throw an error
+System.Management.Automation.RemoteException
+- Expected:
+null
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ tests/carrito.test.js:54:29
+     52|
+     53|     // Assert
+     54|     expect(agregarProducto).toThrow(/cantidad/i);
+       |                             ^
+     55|   });
+     56|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío
+AssertionError: expected undefined to be +0 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected:
+0
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ tests/carrito.test.js:65:22
+     63|
+     64|     // Assert
+     65|     expect(subtotal).toBe(0);
+       |                      ^
+     66|   });
+     67|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005
+AssertionError: expected undefined to be 1.01 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected:
+1.01
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ tests/carrito.test.js:78:22
+     76|
+     77|     // Assert
+     78|     expect(subtotal).toBe(1.01);
+       |                      ^
+     79|   });
+     80|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID
+AssertionError: expected [Function agregarProducto] to throw an error
+System.Management.Automation.RemoteException
+- Expected:
+null
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ tests/carrito.test.js:92:29
+     90|
+     91|     // Assert
+     92|     expect(agregarProducto).toThrow(/id/i);
+       |                             ^
+     93|   });
+     94| });
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+System.Management.Automation.RemoteException
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  17:16:30
+   Duration  234ms (transform 47%, import 27%, tests 17%, worker 9%)
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 8.
+- Pruebas aprobadas: 0.
+- Pruebas fallidas: 8.
+- Archivos de prueba fallidos: 1.
+- Código de salida real de npm: 1.
+
+### Interpretación
+
+Vitest importó la clase y ejecutó las ocho pruebas sin errores de sintaxis, configuración ni dependencias. CP-01, CP-02, CP-09 parcial y CP-11 fallaron porque `calcularSubtotal()` todavía devuelve `undefined`. CP-06, CP-08 y las dos entradas de CP-27 fallaron porque `agregarProducto()` todavía no valida ni lanza errores. Estos fallos corresponden al esqueleto deliberadamente no funcional y constituyen una etapa RED válida.
+
+## Ciclo 1 — RED (verificación posterior al ajuste de CP-27)
+
+- Fecha de ejecución: 2026-11-29 17:25:48 -05:00
+- Commit base: eabd713f4f71d3255b5246ce131cbb40f4ef0c6e
+- Comando: npm.cmd test -- --reporter=verbose
+
+### Salida original de Vitest (stdout y stderr)
+
+```text
+
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 5ms
+   → expected undefined to be 5 // Object.is equality
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 1ms
+   → expected undefined to be 8.75 // Object.is equality
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 1ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza una cantidad igual a cero e identifica la cantidad 0ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+   → expected undefined to be +0 // Object.is equality
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+   → expected undefined to be 1.01 // Object.is equality
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+   → expected [Function agregarProducto] to throw an error
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2
+AssertionError: expected undefined to be 5 // Object.is equality
+
+- Expected:
+5
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:15:22
+     13|
+     14|     // Assert
+     15|     expect(subtotal).toBe(5);
+       |                      ^
+     16|   });
+     17|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos
+AssertionError: expected undefined to be 8.75 // Object.is equality
+
+- Expected:
+8.75
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:30:22
+     28|
+     29|     // Assert
+     30|     expect(subtotal).toBe(8.75);
+       |                      ^
+     31|   });
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio
+AssertionError: expected [Function agregarProducto] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:42:29
+     40|
+     41|     // Assert
+     42|     expect(agregarProducto).toThrow(/precio/i);
+       |                             ^
+     43|   });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza una cantidad igual a cero e identifica la cantidad
+AssertionError: expected [Function agregarProducto] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:54:29
+     52|
+     53|     // Assert
+     54|     expect(agregarProducto).toThrow(/cantidad/i);
+       |                             ^
+     55|   });
+     56|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío
+AssertionError: expected undefined to be +0 // Object.is equality
+
+- Expected:
+0
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:65:22
+     63|
+     64|     // Assert
+     65|     expect(subtotal).toBe(0);
+       |                      ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005
+AssertionError: expected undefined to be 1.01 // Object.is equality
+
+- Expected:
+1.01
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:78:22
+     76|
+     77|     // Assert
+     78|     expect(subtotal).toBe(1.01);
+       |                      ^
+     79|   });
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID
+AssertionError: expected [Function agregarProducto] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:92:29
+     90|
+     91|     // Assert
+     92|     expect(agregarProducto).toThrow(/\bID\b/i);
+       |                             ^
+     93|   });
+     94| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  17:26:11
+   Duration  223ms (transform 46%, import 27%, tests 17%, worker 10%)
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 8.
+- Pruebas aprobadas: 0.
+- Pruebas fallidas: 8.
+- Archivos de prueba fallidos: 1.
+- Código de salida real de npm: 1.
+
+### Interpretación
+
+Vitest volvió a importar la clase y ejecutar las ocho pruebas sin errores de sintaxis, configuración ni dependencias. Los cuatro casos de subtotal fallaron porque `calcularSubtotal()` continúa devolviendo `undefined`; los cuatro casos de validación fallaron porque `agregarProducto()` continúa sin lanzar errores. La traza de CP-27 confirma el uso de `/\bID\b/i`. El ajuste no cambia las causas funcionales esperadas y la verificación permanece en RED válido.
