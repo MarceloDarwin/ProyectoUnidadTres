@@ -1,10 +1,10 @@
 # Carrito de compras con TDD
 
-Proyecto académico de la asignatura Verificación y Validación de Software. Su objetivo es desarrollar un carrito de compras en JavaScript mediante desarrollo dirigido por pruebas (TDD), Vitest y el principio KISS.
+Proyecto académico de la asignatura Verificación y Validación de Software. Implementa un carrito de compras en JavaScript mediante desarrollo dirigido por pruebas (TDD), Vitest y el principio KISS. Permite agregar, actualizar y eliminar productos, aplicar descuentos y calcular subtotal y total con validaciones explícitas.
 
 ## Estado del proyecto
 
-El proyecto se encuentra en preparación. La implementación y las pruebas automatizadas se incorporarán posteriormente mediante ciclos TDD; por tanto, todavía no se afirma que existan pruebas aprobadas ni cobertura de código.
+Implementación finalizada localmente: 50 pruebas aprobadas y 100 % de cobertura estructural en sentencias, ramas, funciones y líneas. Los 27 casos documentados están automatizados; algunos usan pruebas parametrizadas y, por ello, generan varias ejecuciones.
 
 ## Requisitos funcionales oficiales
 
@@ -30,9 +30,9 @@ Estas reglas complementan los requisitos oficiales para hacer verificable el com
 - Actualizar o eliminar un producto inexistente produce un error claro.
 - Una operación inválida no modifica el estado previo del carrito.
 
-## Arquitectura prevista
+## Arquitectura final
 
-Se implementará una única clase `Carrito` con los siguientes métodos públicos:
+El diseño mantiene una única clase `Carrito`, ubicada en `src/carrito.js`, con estado privado para productos y descuento. Expone los siguientes métodos públicos:
 
 - `agregarProducto()`
 - `calcularSubtotal()`
@@ -41,11 +41,11 @@ Se implementará una única clase `Carrito` con los siguientes métodos público
 - `actualizarCantidad()`
 - `eliminarProducto()`
 
-Esta sección describe el diseño previsto; los métodos todavía no están implementados.
+Las pruebas se encuentran en `tests/carrito.test.js`; las ejecuciones verificables se conservan en `evidencias/ejecuciones.txt`. Los métodos privados concentran validación, búsqueda y redondeo sin ampliar la interfaz pública.
 
 ## Casos de prueba previstos
 
-Los siguientes casos son especificaciones para futuros ciclos TDD, no resultados de ejecución. Cuando una entrada enumera varios valores equivalentes, podrá implementarse como prueba parametrizada.
+Los siguientes 27 casos constituyen la especificación y trazabilidad de las pruebas. Cuando una entrada enumera varios valores equivalentes, se implementa mediante pruebas parametrizadas.
 
 | ID | Requisito | Tipo de caso | Escenario | Resultado esperado |
 | --- | --- | --- | --- | --- |
@@ -88,9 +88,9 @@ Estas aclaraciones se registran como insumo posible para una reflexión posterio
 - El subtotal se obtiene sumando precio por cantidad y redondeando el resultado a dos decimales. El total aplica el descuento vigente y vuelve a redondear a dos decimales.
 - Los casos con varias entradas inválidas equivalentes podrán expresarse mediante pruebas parametrizadas sin alterar su trazabilidad.
 
-## Entorno y reproducción
+## Herramientas y entorno
 
-Versiones utilizadas durante la preparación:
+Versiones utilizadas y verificadas localmente:
 
 - Windows 10.0.26200.9974.
 - Node.js 24.19.0.
@@ -101,7 +101,9 @@ Versiones utilizadas durante la preparación:
 
 Node.js 24.19.0 satisface el rango declarado por Vitest 5.1.2: `^22.12.0 || ^24.0.0 || >=26.0.0`. El proveedor de cobertura 5.1.2 declara como dependencia par exactamente Vitest 5.1.2.
 
-Comandos previstos para reproducir y comprobar el proyecto:
+## Instalación y reproducción desde cero
+
+Se requiere Node.js 24 y npm. Tras clonar el repositorio, la instalación reproducible usa el archivo `package-lock.json`:
 
 ```bash
 npm ci
@@ -109,7 +111,7 @@ npm test
 npm run coverage
 ```
 
-En Windows PowerShell, si la política de ejecución bloquea `npm.ps1`, se pueden utilizar los ejecutables `.cmd`:
+En Windows PowerShell, si la política de ejecución bloquea `npm.ps1`, se utilizan los ejecutables `.cmd`:
 
 ```powershell
 npm.cmd ci
@@ -117,4 +119,36 @@ npm.cmd test
 npm.cmd run coverage
 ```
 
-Los comandos de pruebas y cobertura se ejecutarán cuando existan pruebas incorporadas mediante TDD.
+`npm test` ejecuta Vitest una sola vez. `npm run coverage` ejecuta las pruebas con el proveedor V8 y genera el reporte local en `coverage/`.
+
+## Resultados definitivos locales
+
+- Archivos de prueba: 1 aprobado.
+- Pruebas: 50 aprobadas, 0 fallidas.
+- Sentencias: 100 % (36/36).
+- Ramas: 100 % (29/29).
+- Funciones: 100 % (13/13).
+- Líneas: 100 % (36/36).
+- Casos documentados: CP-01 a CP-27 automatizados y trazables.
+
+## Ciclos TDD
+
+1. Ciclo 1: incorporación de productos, validaciones básicas y cálculo del subtotal.
+2. Ciclo 2: aplicación y sustitución de descuentos, cálculo y redondeo del total.
+3. Ciclo 3: actualización de cantidades y eliminación de productos por ID.
+
+Cada ciclo siguió RED, GREEN y REFACTOR. La Instrucción 04 completó entradas inválidas, conservación del estado, trazabilidad y cobertura sin agregar funcionalidades ajenas a los requisitos.
+
+## Integración continua
+
+El workflow `.github/workflows/ci.yml` se activa con `push` y `pull_request` en `ubuntu-latest`. Utiliza Node.js 24, instala de forma reproducible con `npm ci` y ejecuta `npm test` y `npm run coverage`. Emplea las acciones oficiales `actions/checkout@v7` y `actions/setup-node@v7`.
+
+La configuración fue auditada localmente, pero todavía no se afirma una ejecución satisfactoria en GitHub Actions; esa comprobación requiere publicar el repositorio y observar una ejecución remota.
+
+## Limitaciones conocidas
+
+- Los importes usan números de punto flotante de JavaScript y redondeo a dos decimales; no se implementa una biblioteca decimal.
+- Los productos se almacenan por referencia, pues no se autorizó clonación defensiva.
+- No existe persistencia, interfaz gráfica, autenticación ni comunicación con servicios externos.
+- El reporte `coverage/` y `node_modules/` son artefactos locales excluidos de Git.
+- Las evidencias históricas anteriores a la anonimización contienen rutas locales personales y deben sanearse antes de publicar el historial.

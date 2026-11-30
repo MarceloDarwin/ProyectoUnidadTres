@@ -2169,3 +2169,145 @@ Lines        : 100% ( 36/36 )
 - Funciones: 100 % (13/13).
 - Líneas: 100 % (36/36).
 - Comparación: se conserva el 100 % de las cuatro métricas; las ramas instrumentadas aumentaron de 27 a 29 por la validación final de CP-27.
+
+
+## Instrucción 05 — Auditoría final: instalación reproducible
+
+- Fecha: 2026-11-29.
+- Commit base: 61848876abcda78ab95b88285ce18241be362e01.
+- Comando: `npm.cmd ci`.
+- Original externo: `instruccion05-auditoria-npm-ci-original-20261129-231911.txt`.
+- SHA-256: `879E973CEF6E60BB9D44366E32D4E856B3D97B0526DC6C1FEB5BB6B524811377`.
+
+```text
+
+added 48 packages, and audited 49 packages in 3s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+```
+
+### Resultado
+
+- Código de salida real: 0.
+- Dependencias instaladas desde el lockfile: 48 paquetes; 49 auditados.
+- Vulnerabilidades informadas por npm: 0.
+
+## Instrucción 05 — Auditoría final: pruebas
+
+- Fecha: 2026-11-29.
+- Commit base: 61848876abcda78ab95b88285ce18241be362e01.
+- Comando: `npm.cmd test`.
+- Original externo: `instruccion05-auditoria-test-original-20261129-231915.txt`.
+- SHA-256: `ABF4E8B81EFEDBCCF00D289EF90622D2BED21C581CF5AC4D7DB84678F38FCCE6`.
+- Anonimización: las rutas personales se sustituyeron por `[RUTA_PROYECTO]`; los originales permanecen intactos fuera del repositorio.
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+
+ Test Files  1 passed (1)
+      Tests  50 passed (50)
+   Start at  23:19:17
+   Duration  378ms (transform 53%, import 24%, tests 16%, worker 6%)
+```
+
+### Resultado
+
+- Archivos aprobados: 1.
+- Pruebas aprobadas: 50 de 50.
+- Pruebas fallidas: 0.
+- Código de salida real: 0.
+
+## Instrucción 05 — Auditoría final: cobertura
+
+- Fecha: 2026-11-29.
+- Commit base: 61848876abcda78ab95b88285ce18241be362e01.
+- Comando: `npm.cmd run coverage`.
+- Original externo: `instruccion05-auditoria-coverage-original-20261129-231917.txt`.
+- SHA-256: `C46A278140B42664C7617CA5CF229DFBA6F3643F940A28911704054EAAABA2F9`.
+- Anonimización: las rutas personales se sustituyeron por `[RUTA_PROYECTO]`; los originales permanecen intactos fuera del repositorio.
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 coverage
+> vitest run --coverage --coverage.provider=v8 --coverage.include=src/**
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  50 passed (50)
+   Start at  23:19:19
+   Duration  359ms (import 33%, worker 29%, tests 21%, transform 16%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+No files with missing coverage.
+1 file fully covered.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 36/36 )
+Branches     : 100% ( 29/29 )
+Functions    : 100% ( 13/13 )
+Lines        : 100% ( 36/36 )
+================================================================================
+```
+
+### Resultado
+
+- Pruebas aprobadas: 50 de 50.
+- Código de salida real: 0.
+- Sentencias: 100 % (36/36).
+- Ramas: 100 % (29/29).
+- Funciones: 100 % (13/13).
+- Líneas: 100 % (36/36).
+
+
+## Instrucción 05 — Auditoría final: Git y exclusiones
+
+- Fecha: 2026-11-29.
+- Commit base: 61848876abcda78ab95b88285ce18241be362e01.
+- Original externo: `instruccion05-auditoria-git-original-20261129-232017.txt`.
+- SHA-256: `DEADA385ED8A8944084964D20CE487A6269487009D9EDEF797B5FB65C341E431`.
+
+```text
+COMANDO: git diff --check
+git : warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+En línea: 2 Carácter: 321
++ ... lePath $file; git -c safe.directory="$safe" diff --check 2>&1 | Tee-O ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+warning: in the working copy of 'evidencias/ejecuciones.txt', LF will be replaced by CRLF the next time Git touches it
+CODIGO_SALIDA: 0
+
+COMANDO: git status --short --branch
+## main
+ M README.md
+ M evidencias/ejecuciones.txt
+?? .github/
+CODIGO_SALIDA: 0
+
+COMPROBACION DE EXCLUSIONES
+.gitignore:1:node_modules/	node_modules
+.gitignore:2:coverage/	coverage
+.gitignore:4:.env	.env
+```
+
+### Resultado
+
+- `git diff --check`: código 0, sin errores de espacios.
+- `git status --short --branch`: código 0; únicamente README, evidencias y el nuevo directorio de workflow estaban pendientes.
+- `node_modules/`, `coverage/` y archivos `.env` están excluidos mediante `.gitignore` y no están versionados.
+- La búsqueda de patrones de secretos en archivos versionables no produjo coincidencias.
+- La auditoría histórica localizó rutas personales en `evidencias/ejecuciones.txt` dentro de 10 commits. No se reescribió el historial.
