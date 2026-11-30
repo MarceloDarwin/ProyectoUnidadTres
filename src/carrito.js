@@ -31,27 +31,31 @@ export class Carrito {
   }
 
   actualizarCantidad(id, cantidad) {
-    const producto = this.#productos.find((producto) => producto.id === id);
-
-    if (producto === undefined) {
-      throw new Error('Producto inexistente');
-    }
+    const indice = this.#buscarIndiceProducto(id);
 
     if (!Number.isInteger(cantidad) || cantidad <= 0) {
       throw new Error('Cantidad inválida');
     }
 
-    producto.cantidad = cantidad;
+    this.#productos[indice].cantidad = cantidad;
   }
 
   eliminarProducto(id) {
-    const indice = this.#productos.findIndex((producto) => producto.id === id);
+    const indice = this.#buscarIndiceProducto(id);
+
+    this.#productos.splice(indice, 1);
+  }
+
+  #buscarIndiceProducto(id) {
+    const indice = this.#productos.findIndex(
+      (producto) => producto.id === id,
+    );
 
     if (indice === -1) {
       throw new Error('Producto inexistente');
     }
 
-    this.#productos.splice(indice, 1);
+    return indice;
   }
 
   #redondearImporte(valor) {
