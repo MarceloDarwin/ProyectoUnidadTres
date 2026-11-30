@@ -30,9 +30,29 @@ export class Carrito {
     return this.#redondearImporte(total);
   }
 
-  actualizarCantidad(id, cantidad) {}
+  actualizarCantidad(id, cantidad) {
+    const producto = this.#productos.find((producto) => producto.id === id);
 
-  eliminarProducto(id) {}
+    if (producto === undefined) {
+      throw new Error('Producto inexistente');
+    }
+
+    if (!Number.isInteger(cantidad) || cantidad <= 0) {
+      throw new Error('Cantidad inválida');
+    }
+
+    producto.cantidad = cantidad;
+  }
+
+  eliminarProducto(id) {
+    const indice = this.#productos.findIndex((producto) => producto.id === id);
+
+    if (indice === -1) {
+      throw new Error('Producto inexistente');
+    }
+
+    this.#productos.splice(indice, 1);
+  }
 
   #redondearImporte(valor) {
     return Math.round((valor + Number.EPSILON) * 100) / 100;

@@ -1114,3 +1114,76 @@ undefined
 ### Interpretación
 
 Las diecisiete pruebas de los ciclos 1 y 2 permanecen aprobadas, por lo que no se detectan regresiones. Las once pruebas nuevas fallan exclusivamente por las razones esperadas de RED: `actualizarCantidad()` y `eliminarProducto()` todavía no buscan, validan ni modifican productos. No existen errores de importación, sintaxis, configuración o dependencias.
+
+## Ciclo 3 — GREEN
+
+- Fecha: 2026-11-29 22:36:03 -05:00.
+- Commit base: `de8591b6d0a0a50845023289938fea727376a43d`.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Anonimización: únicamente las rutas personales de esta nueva salida se sustituyen por `[RUTA_PROYECTO]`; la salida original se resguarda fuera del repositorio.
+
+### Salida completa de Vitest
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza una cantidad igual a cero e identifica la cantidad 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 0 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida -1 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 1.5 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 3 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida NaN y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida Infinity y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-21: rechaza actualizar un producto inexistente y conserva los importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-22: elimina P1 y recalcula los importes únicamente con P2 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-23: elimina el último producto y deja subtotal y total en cero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-24: rechaza eliminar un producto inexistente y conserva los importes 0ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  22:36:25
+   Duration  230ms (transform 45%, import 31%, tests 13%, worker 10%)
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 28.
+- Pruebas aprobadas: 28.
+- Pruebas fallidas: 0.
+- Archivos de prueba aprobados: 1.
+- Código de salida real de npm: 0.
+- Fallos intermedios: ninguno.
+
+### Interpretación
+
+Las veintiocho pruebas aprobaron sin errores de importación, sintaxis, configuración o dependencias. La implementación satisface los comportamientos autorizados del ciclo 3 GREEN y conserva los ciclos anteriores.
+
+### Decisiones técnicas
+
+- `actualizarCantidad()` localiza el producto con `find()`, valida una cantidad entera positiva y solo después modifica la cantidad.
+- `eliminarProducto()` localiza el índice con `findIndex()`, rechaza la inexistencia antes de mutar y elimina exactamente un elemento con `splice()`.
+- Los mensajes identifican específicamente la cantidad inválida o el producto inexistente.
+- El descuento no se modifica; subtotal y total se recalculan automáticamente mediante los métodos existentes.
+- No se añadieron métodos auxiliares, validaciones complementarias ni cambios al redondeo.
