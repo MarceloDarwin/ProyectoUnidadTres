@@ -917,3 +917,200 @@ Se aplicaron DRY y Extract Method exclusivamente al redondeo monetario duplicado
 - Antes: 1 archivo de pruebas aprobado, 17 pruebas aprobadas, 0 fallidas y código de salida 0.
 - Después: 1 archivo de pruebas aprobado, 17 pruebas aprobadas, 0 fallidas y código de salida 0.
 - Conclusión: el comportamiento cubierto por las pruebas se conservó tras extraer la fórmula de redondeo.
+
+## Ciclo 3 — RED
+
+- Fecha: 2026-11-29 22:25:40 -05:00.
+- Commit base: `1ef576dd80761929b2f9ee8fac2c1775686b92d8`.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Anonimización: únicamente las rutas personales de esta nueva salida se sustituyen por `[RUTA_PROYECTO]`; la salida original se resguarda fuera del repositorio.
+
+### Salida completa de Vitest
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza una cantidad igual a cero e identifica la cantidad 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15 8ms
+   → expected 6 to be 15 // Object.is equality
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 0 y conserva los importes anteriores 2ms
+   → expected [Function actualizarCantidad] to throw an error
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida -1 y conserva los importes anteriores 1ms
+   → expected [Function actualizarCantidad] to throw an error
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 1.5 y conserva los importes anteriores 1ms
+   → expected [Function actualizarCantidad] to throw an error
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 3 y conserva los importes anteriores 0ms
+   → expected [Function actualizarCantidad] to throw an error
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida NaN y conserva los importes anteriores 0ms
+   → expected [Function actualizarCantidad] to throw an error
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida Infinity y conserva los importes anteriores 0ms
+   → expected [Function actualizarCantidad] to throw an error
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-21: rechaza actualizar un producto inexistente y conserva los importes 0ms
+   → expected [Function actualizarCantidad] to throw an error
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-22: elimina P1 y recalcula los importes únicamente con P2 0ms
+   → expected 20 to be 10 // Object.is equality
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-23: elimina el último producto y deja subtotal y total en cero 0ms
+   → expected 20 to be +0 // Object.is equality
+ × tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-24: rechaza eliminar un producto inexistente y conserva los importes 0ms
+   → expected [Function eliminarProducto] to throw an error
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15
+AssertionError: expected 6 to be 15 // Object.is equality
+
+- Expected
++ Received
+
+- 15
++ 6
+
+ ❯ tests/carrito.test.js:229:22
+    227|
+    228|     // Assert
+    229|     expect(subtotal).toBe(15);
+       |                      ^
+    230|   });
+    231|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 0 y conserva los importes anteriores
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida -1 y conserva los importes anteriores
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 1.5 y conserva los importes anteriores
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 3 y conserva los importes anteriores
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida NaN y conserva los importes anteriores
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida Infinity y conserva los importes anteriores
+AssertionError: expected [Function actualizarCantidad] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:248:34
+    246|
+    247|       // Assert
+    248|       expect(actualizarCantidad).toThrow(/\bcantidad\b/i);
+       |                                  ^
+    249|       expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    250|       expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-21: rechaza actualizar un producto inexistente y conserva los importes
+AssertionError: expected [Function actualizarCantidad] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:267:32
+    265|
+    266|     // Assert
+    267|     expect(actualizarCantidad).toThrow(/producto.*(inexistente|no exis…
+       |                                ^
+    268|     expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    269|     expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-22: elimina P1 y recalcula los importes únicamente con P2
+AssertionError: expected 20 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 20
+
+ ❯ tests/carrito.test.js:287:22
+    285|
+    286|     // Assert
+    287|     expect(subtotal).toBe(10);
+       |                      ^
+    288|     expect(total).toBe(9);
+    289|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-23: elimina el último producto y deja subtotal y total en cero
+AssertionError: expected 20 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 20
+
+ ❯ tests/carrito.test.js:304:22
+    302|
+    303|     // Assert
+    304|     expect(subtotal).toBe(0);
+       |                      ^
+    305|     expect(total).toBe(0);
+    306|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-24: rechaza eliminar un producto inexistente y conserva los importes
+AssertionError: expected [Function eliminarProducto] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:321:30
+    319|
+    320|     // Assert
+    321|     expect(eliminarProducto).toThrow(/producto.*(inexistente|no existe…
+       |                              ^
+    322|     expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    323|     expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 17 passed (28)
+   Start at  22:25:58
+   Duration  267ms (transform 47%, tests 23%, import 21%, worker 8%)
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 28.
+- Pruebas aprobadas: 17.
+- Pruebas fallidas: 11.
+- Archivos de prueba fallidos: 1.
+- Código de salida real de npm: 1.
+
+### Interpretación
+
+Las diecisiete pruebas de los ciclos 1 y 2 permanecen aprobadas, por lo que no se detectan regresiones. Las once pruebas nuevas fallan exclusivamente por las razones esperadas de RED: `actualizarCantidad()` y `eliminarProducto()` todavía no buscan, validan ni modifican productos. No existen errores de importación, sintaxis, configuración o dependencias.

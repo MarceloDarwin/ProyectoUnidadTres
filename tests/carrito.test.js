@@ -213,3 +213,113 @@ describe('Ciclo 2: descuentos y cálculo del total', () => {
     expect(total).toBe(6.67);
   });
 });
+
+describe('Ciclo 3: actualización y eliminación de productos', () => {
+  it('CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 3, cantidad: 2 };
+    carrito.agregarProducto(producto);
+
+    // Act
+    carrito.actualizarCantidad('P1', 5);
+    const subtotal = carrito.calcularSubtotal();
+
+    // Assert
+    expect(subtotal).toBe(15);
+  });
+
+  it.each([0, -1, 1.5, '3', NaN, Infinity])(
+    'CP-20: rechaza la cantidad inválida %s y conserva los importes anteriores',
+    (cantidadInvalida) => {
+      // Arrange
+      const carrito = new Carrito();
+      const producto = { id: 'P1', nombre: 'Producto', precio: 3, cantidad: 2 };
+      carrito.agregarProducto(producto);
+      carrito.aplicarDescuento(10);
+      const subtotalAnterior = carrito.calcularSubtotal();
+      const totalAnterior = carrito.calcularTotal();
+
+      // Act
+      const actualizarCantidad = () =>
+        carrito.actualizarCantidad('P1', cantidadInvalida);
+
+      // Assert
+      expect(actualizarCantidad).toThrow(/\bcantidad\b/i);
+      expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+      expect(carrito.calcularTotal()).toBe(totalAnterior);
+    },
+  );
+
+  it('CP-21: rechaza actualizar un producto inexistente y conserva los importes', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 3, cantidad: 2 };
+    carrito.agregarProducto(producto);
+    carrito.aplicarDescuento(10);
+    const subtotalAnterior = carrito.calcularSubtotal();
+    const totalAnterior = carrito.calcularTotal();
+
+    // Act
+    const actualizarCantidad = () => carrito.actualizarCantidad('PX', 5);
+
+    // Assert
+    expect(actualizarCantidad).toThrow(/producto.*(inexistente|no existe)/i);
+    expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    expect(carrito.calcularTotal()).toBe(totalAnterior);
+  });
+
+  it('CP-22: elimina P1 y recalcula los importes únicamente con P2', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const primerProducto = { id: 'P1', nombre: 'Producto 1', precio: 10, cantidad: 1 };
+    const segundoProducto = { id: 'P2', nombre: 'Producto 2', precio: 5, cantidad: 2 };
+    carrito.agregarProducto(primerProducto);
+    carrito.agregarProducto(segundoProducto);
+    carrito.aplicarDescuento(10);
+
+    // Act
+    carrito.eliminarProducto('P1');
+    const subtotal = carrito.calcularSubtotal();
+    const total = carrito.calcularTotal();
+
+    // Assert
+    expect(subtotal).toBe(10);
+    expect(total).toBe(9);
+  });
+
+  it('CP-23: elimina el último producto y deja subtotal y total en cero', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 10, cantidad: 2 };
+    carrito.agregarProducto(producto);
+    carrito.aplicarDescuento(10);
+
+    // Act
+    carrito.eliminarProducto('P1');
+    const subtotal = carrito.calcularSubtotal();
+    const total = carrito.calcularTotal();
+
+    // Assert
+    expect(subtotal).toBe(0);
+    expect(total).toBe(0);
+  });
+
+  it('CP-24: rechaza eliminar un producto inexistente y conserva los importes', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 10, cantidad: 2 };
+    carrito.agregarProducto(producto);
+    carrito.aplicarDescuento(10);
+    const subtotalAnterior = carrito.calcularSubtotal();
+    const totalAnterior = carrito.calcularTotal();
+
+    // Act
+    const eliminarProducto = () => carrito.eliminarProducto('PX');
+
+    // Assert
+    expect(eliminarProducto).toThrow(/producto.*(inexistente|no existe)/i);
+    expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    expect(carrito.calcularTotal()).toBe(totalAnterior);
+  });
+});

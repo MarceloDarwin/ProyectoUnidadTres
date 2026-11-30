@@ -30,6 +30,10 @@ export class Carrito {
     return this.#redondearImporte(total);
   }
 
+  actualizarCantidad(id, cantidad) {}
+
+  eliminarProducto(id) {}
+
   #redondearImporte(valor) {
     return Math.round((valor + Number.EPSILON) * 100) / 100;
   }
