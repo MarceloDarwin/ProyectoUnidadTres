@@ -92,3 +92,124 @@ describe('Ciclo 1: agregar productos y calcular el subtotal', () => {
     expect(agregarProducto).toThrow(/\bID\b/i);
   });
 });
+
+describe('Ciclo 2: descuentos y cálculo del total', () => {
+  it('CP-09 restante: devuelve cero como total de un carrito vacío', () => {
+    // Arrange
+    const carrito = new Carrito();
+
+    // Act
+    const total = carrito.calcularTotal();
+
+    // Assert
+    expect(total).toBe(0);
+  });
+
+  it('CP-12: calcula 19.99 como total sin descuento', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 19.99, cantidad: 1 };
+
+    // Act
+    carrito.agregarProducto(producto);
+    const total = carrito.calcularTotal();
+
+    // Assert
+    expect(total).toBe(19.99);
+  });
+
+  it('CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 19.99, cantidad: 1 };
+
+    // Act
+    carrito.agregarProducto(producto);
+    carrito.aplicarDescuento(10);
+    const total = carrito.calcularTotal();
+
+    // Assert
+    expect(total).toBe(17.99);
+  });
+
+  it('CP-14: mantiene un total de 25 al aplicar 0 % de descuento', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 25, cantidad: 1 };
+
+    // Act
+    carrito.agregarProducto(producto);
+    carrito.aplicarDescuento(0);
+    const total = carrito.calcularTotal();
+
+    // Assert
+    expect(total).toBe(25);
+  });
+
+  it('CP-15: devuelve cero al aplicar 100 % de descuento', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 25, cantidad: 1 };
+
+    // Act
+    carrito.agregarProducto(producto);
+    carrito.aplicarDescuento(100);
+    const total = carrito.calcularTotal();
+
+    // Assert
+    expect(total).toBe(0);
+  });
+
+  it('CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 50, cantidad: 1 };
+
+    // Act
+    carrito.agregarProducto(producto);
+    carrito.aplicarDescuento(10);
+    carrito.aplicarDescuento(20);
+    const total = carrito.calcularTotal();
+
+    // Assert
+    expect(total).toBe(40);
+  });
+
+  it.each([
+    ['-0.01 %', -0.01],
+    ['100.01 %', 100.01],
+  ])(
+    'CP-17: rechaza el descuento %s y conserva el estado anterior',
+    (_escenario, porcentajeInvalido) => {
+      // Arrange
+      const carrito = new Carrito();
+      const producto = { id: 'P1', nombre: 'Producto', precio: 50, cantidad: 1 };
+      carrito.agregarProducto(producto);
+      carrito.aplicarDescuento(10);
+      const subtotalAnterior = carrito.calcularSubtotal();
+      const totalAnterior = carrito.calcularTotal();
+
+      // Act
+      const aplicarDescuento = () => carrito.aplicarDescuento(porcentajeInvalido);
+
+      // Assert
+      expect(aplicarDescuento).toThrow(/\bdescuento\b/i);
+      expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+      expect(carrito.calcularTotal()).toBe(totalAnterior);
+    },
+  );
+
+  it('CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10', () => {
+    // Arrange
+    const carrito = new Carrito();
+    const producto = { id: 'P1', nombre: 'Producto', precio: 10, cantidad: 1 };
+
+    // Act
+    carrito.agregarProducto(producto);
+    carrito.aplicarDescuento(33.33);
+    const total = carrito.calcularTotal();
+
+    // Assert
+    expect(total).toBe(6.67);
+  });
+});

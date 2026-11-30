@@ -524,3 +524,221 @@ Se aplicó exclusivamente Extract Method: las tres validaciones existentes se tr
 - Antes: 1 archivo de pruebas aprobado, 8 pruebas aprobadas, 0 fallidas y código de salida 0.
 - Después: 1 archivo de pruebas aprobado, 8 pruebas aprobadas, 0 fallidas y código de salida 0.
 - Conclusión: el comportamiento cubierto por las pruebas se conservó tras la extracción del método.
+
+## Ciclo 2 — RED
+
+- Fecha: 2026-11-29 22:00:19 -05:00.
+- Commit base: `9ac51b32caa8fd224a2d44a9c3466881f7c70b1c`.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Anonimización: únicamente las rutas personales de esta nueva salida se sustituyen por `[RUTA_PROYECTO]`; la salida original se resguarda fuera del repositorio.
+
+### Salida completa de Vitest
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza una cantidad igual a cero e identifica la cantidad 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 5ms
+   → expected undefined to be +0 // Object.is equality
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 1ms
+   → expected undefined to be 19.99 // Object.is equality
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+   → expected undefined to be 17.99 // Object.is equality
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 1ms
+   → expected undefined to be 25 // Object.is equality
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+   → expected undefined to be +0 // Object.is equality
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+   → expected undefined to be 40 // Object.is equality
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 1ms
+   → expected [Function aplicarDescuento] to throw an error
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+   → expected [Function aplicarDescuento] to throw an error
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+   → expected undefined to be 6.67 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío
+AssertionError: expected undefined to be +0 // Object.is equality
+
+- Expected:
+0
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:105:19
+    103|
+    104|     // Assert
+    105|     expect(total).toBe(0);
+       |                   ^
+    106|   });
+    107|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento
+AssertionError: expected undefined to be 19.99 // Object.is equality
+
+- Expected:
+19.99
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:118:19
+    116|
+    117|     // Assert
+    118|     expect(total).toBe(19.99);
+       |                   ^
+    119|   });
+    120|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99
+AssertionError: expected undefined to be 17.99 // Object.is equality
+
+- Expected:
+17.99
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:132:19
+    130|
+    131|     // Assert
+    132|     expect(total).toBe(17.99);
+       |                   ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento
+AssertionError: expected undefined to be 25 // Object.is equality
+
+- Expected:
+25
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:146:19
+    144|
+    145|     // Assert
+    146|     expect(total).toBe(25);
+       |                   ^
+    147|   });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento
+AssertionError: expected undefined to be +0 // Object.is equality
+
+- Expected:
+0
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:160:19
+    158|
+    159|     // Assert
+    160|     expect(total).toBe(0);
+       |                   ^
+    161|   });
+    162|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50
+AssertionError: expected undefined to be 40 // Object.is equality
+
+- Expected:
+40
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:175:19
+    173|
+    174|     // Assert
+    175|     expect(total).toBe(40);
+       |                   ^
+    176|   });
+    177|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior
+AssertionError: expected [Function aplicarDescuento] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:196:32
+    194|
+    195|       // Assert
+    196|       expect(aplicarDescuento).toThrow(/\bdescuento\b/i);
+       |                                ^
+    197|       expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    198|       expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10
+AssertionError: expected undefined to be 6.67 // Object.is equality
+
+- Expected:
+6.67
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:213:19
+    211|
+    212|     // Assert
+    213|     expect(total).toBe(6.67);
+       |                   ^
+    214|   });
+    215| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 8 passed (17)
+   Start at  22:00:39
+   Duration  411ms (transform 46%, import 31%, tests 16%, worker 7%)
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 17.
+- Pruebas aprobadas: 8.
+- Pruebas fallidas: 9.
+- Archivos de prueba fallidos: 1.
+- Código de salida real de npm: 1.
+
+### Interpretación
+
+Las ocho pruebas del ciclo 1 permanecen aprobadas, por lo que no se detectan regresiones. Las nueve pruebas nuevas fallan por las razones esperadas de RED: `calcularTotal()` todavía devuelve `undefined` y `aplicarDescuento()` aún no valida ni conserva un descuento. No existen errores de importación, sintaxis, configuración o dependencias.

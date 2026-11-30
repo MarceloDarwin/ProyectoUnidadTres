@@ -15,6 +15,10 @@ export class Carrito {
     return Math.round((subtotal + Number.EPSILON) * 100) / 100;
   }
 
+  aplicarDescuento(porcentaje) {}
+
+  calcularTotal() {}
+
   #validarProducto(producto) {
     if (producto.id === undefined || producto.id === '') {
       throw new Error('ID inválido');
