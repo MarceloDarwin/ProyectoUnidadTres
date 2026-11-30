@@ -1325,3 +1325,847 @@ Se extrajo `#buscarIndiceProducto(id)` para centralizar la búsqueda estricta po
 - Después: ambos métodos delegan la búsqueda y comprobación en `#buscarIndiceProducto()`.
 - Se conserva la comparación estricta `producto.id === id`, el error `Producto inexistente`, la validación posterior de la cantidad y el uso de `splice()` para eliminar exactamente un producto.
 - Las 28 pruebas aprobaron antes y después con código de salida 0; no se detectaron regresiones.
+
+## Instrucción 04-A — Cobertura inicial
+
+- Fecha: 2026-11-29 22:55:50 -05:00.
+- Commit base: `6ed0801eda81a95d2952bf243959eae840a90c80`.
+- Comando: `npm.cmd run coverage`.
+- Anonimización: únicamente la ruta personal de esta nueva salida se sustituye por `[RUTA_PROYECTO]`.
+- Salida original: resguardada fuera del repositorio como `instruccion04-a-cobertura-inicial-original-20261129-225550.txt` (SHA-256 `9DC2DD927A674577E49D301E18413C3AFCF7538A45BE1DE8EF7299DB104FF1C1`).
+
+### Salida completa de Vitest y V8
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 coverage
+> vitest run --coverage --coverage.provider=v8 --coverage.include=src/**
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  22:55:52
+   Duration  368ms (worker 36%, import 30%, tests 21%, transform 12%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+No files with missing coverage.
+1 file fully covered.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 30/30 )
+Branches     : 100% ( 18/18 )
+Functions    : 100% ( 11/11 )
+Lines        : 100% ( 30/30 )
+================================================================================
+```
+
+### Resultado
+
+- Archivos de prueba aprobados: 1.
+- Pruebas ejecutadas: 28.
+- Pruebas aprobadas: 28.
+- Pruebas fallidas: 0.
+- Código de salida real de npm: 0.
+- Sentencias: 100 % (30/30).
+- Ramas: 100 % (18/18).
+- Funciones: 100 % (11/11).
+- Líneas: 100 % (30/30).
+- Líneas no cubiertas: ninguna.
+- Ramas instrumentadas no cubiertas: ninguna.
+
+### Alcance e interpretación
+
+El reporte `coverage-final.json` contiene una sola entrada correspondiente a `src/carrito.js`; no incorpora pruebas, dependencias ni evidencias. Las 28 pruebas aprobaron y todas las sentencias, ramas, funciones y líneas instrumentadas fueron ejercitadas. Este 100 % es cobertura estructural: no demuestra que todas las clases de entrada documentadas estén verificadas, porque una misma rama falsa puede agrupar valores válidos y valores inválidos no probados.
+
+## Instrucción 04-B — RED
+
+- Fecha: 2026-11-29 23:03:34 -05:00.
+- Commit base: `6ed0801eda81a95d2952bf243959eae840a90c80`.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Anonimización: únicamente las rutas personales de esta nueva salida se sustituyen por `[RUTA_PROYECTO]`.
+- Normalización técnica: se retiraron espacios finales introducidos por el formateo de errores de PowerShell para satisfacer `git diff --check`; la salida original permanece intacta fuera del repositorio.
+- Salida original: resguardada fuera del repositorio como `instruccion04-b-red-original-20261129-230334.txt` (SHA-256 `1BBA1F26743F329C9EC00750B39DDF4010BADBC968393505C3157C90F0BDBA7E`).
+
+### Salida completa de Vitest
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-03: acepta un producto con precio cero y aporta cero al subtotal 0ms
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-04: rechaza un ID duplicado y conserva el estado anterior 9ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre vacío y conserva el estado anterior 1ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre compuesto solo por espacios y conserva el estado anterior 1ms
+   → expected [Function agregarProducto] to throw an error
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 2ms
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio NaN y conserva el estado anterior 2ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio Infinity y conserva el estado anterior 1ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio cadena numérica y conserva el estado anterior 0ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio null y conserva el estado anterior 0ms
+   → expected [Function agregarProducto] to throw an error
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 0 y conserva el estado anterior 0ms
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida -1 y conserva el estado anterior 0ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 1.5 y conserva el estado anterior 0ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 2 y conserva el estado anterior 0ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida NaN y conserva el estado anterior 0ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida Infinity y conserva el estado anterior 2ms
+   → expected [Function agregarProducto] to throw an error
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-10: calcula 50 como subtotal de 12.50 por cantidad 4 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-26: rechaza un precio negativo y conserva productos, descuento e importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento NaN y conserva el estado anterior 0ms
+   → expected [Function aplicarDescuento] to throw an error
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento Infinity y conserva el estado anterior 0ms
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento cadena numérica y conserva el estado anterior 0ms
+   → expected [Function aplicarDescuento] to throw an error
+ × tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento null y conserva el estado anterior 0ms
+   → expected [Function aplicarDescuento] to throw an error
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19 complementario: actualiza por ID un producto que no es el primero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 0 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida -1 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 1.5 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 3 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida NaN y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida Infinity y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-21: rechaza actualizar un producto inexistente y conserva los importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-22: elimina P1 y recalcula los importes únicamente con P2 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-23: elimina el último producto y deja subtotal y total en cero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-24: rechaza eliminar un producto inexistente y conserva los importes 0ms
+npm.cmd :
+En línea: 7 Carácter: 1
++ & npm.cmd test -- --reporter=verbose 2>&1 | Tee-Object -FilePath $evi ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-04: rechaza un ID duplicado y
+conserva el estado anterior
+AssertionError: expected [Function agregarProducto] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:64:29
+     62|
+     63|     // Assert
+     64|     expect(agregarProducto).toThrow(/(\bID\b.*duplicado|duplicado.*\bI…
+       |                             ^
+     65|     expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+     66|     expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre vacío y
+conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre compuesto
+solo por espacios y conserva el estado anterior
+AssertionError: expected [Function agregarProducto] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:85:29
+     83|
+     84|     // Assert
+     85|     expect(agregarProducto).toThrow(/\bnombre\b/i);
+       |                             ^
+     86|     expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+     87|     expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio NaN y
+conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio Infinity y
+conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio cadena
+numérica y conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio null y
+conserva el estado anterior
+AssertionError: expected [Function agregarProducto] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:126:29
+    124|
+    125|     // Assert
+    126|     expect(agregarProducto).toThrow(/\bprecio\b/i);
+       |                             ^
+    127|     expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    128|     expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida
+-1 y conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida
+1.5 y conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida
+2 y conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida
+NaN y conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida
+Infinity y conserva el estado anterior
+AssertionError: expected [Function agregarProducto] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:146:31
+    144|
+    145|       // Assert
+    146|       expect(agregarProducto).toThrow(/cantidad/i);
+       |                               ^
+    147|       expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    148|       expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento NaN y conserva el
+estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento cadena numérica y
+conserva el estado anterior
+ FAIL  tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento null y conserva
+el estado anterior
+AssertionError: expected [Function aplicarDescuento] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:359:32
+    357|
+    358|       // Assert
+    359|       expect(aplicarDescuento).toThrow(/\bdescuento\b/i);
+       |                                ^
+    360|       expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    361|       expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 33 passed (48)
+   Start at  23:03:36
+   Duration  333ms (transform 57%, tests 21%, import 15%, worker 7%)
+
+
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 48.
+- Pruebas aprobadas: 33.
+- Pruebas fallidas: 15.
+- Archivos de prueba fallidos: 1.
+- Código de salida real de npm: 1.
+
+### Interpretación
+
+Las pruebas existentes y los escenarios CP-03, CP-06, CP-10, CP-26, CP-27 y la selección del segundo producto aprobaron. Los quince fallos corresponden exclusivamente a los comportamientos pendientes: ID duplicado, nombres inválidos, precios no numéricos o no finitos, cantidades inválidas al agregar y descuentos no numéricos. No hubo errores de importación, sintaxis, configuración o dependencias.
+
+## Instrucción 04-B — GREEN
+
+- Fecha: 2026-11-29 23:04:29 -05:00.
+- Commit base: `6ed0801eda81a95d2952bf243959eae840a90c80`.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Anonimización: únicamente las rutas personales de esta nueva salida se sustituyen por `[RUTA_PROYECTO]`.
+- Salida original: resguardada fuera del repositorio como `instruccion04-b-green-original-20261129-230429.txt` (SHA-256 `1A249100502CB2CA4552643C03690AA1E570E332167BC9F30511F5F359863724`).
+
+### Salida completa de Vitest
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 2ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-03: acepta un producto con precio cero y aporta cero al subtotal 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-04: rechaza un ID duplicado y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre vacío y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre compuesto solo por espacios y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio cadena numérica y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio null y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 0 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida -1 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 1.5 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 2 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-10: calcula 50 como subtotal de 12.50 por cantidad 4 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-26: rechaza un precio negativo y conserva productos, descuento e importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento cadena numérica y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento null y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19 complementario: actualiza por ID un producto que no es el primero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 0 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida -1 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 1.5 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 3 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida NaN y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida Infinity y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-21: rechaza actualizar un producto inexistente y conserva los importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-22: elimina P1 y recalcula los importes únicamente con P2 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-23: elimina el último producto y deja subtotal y total en cero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-24: rechaza eliminar un producto inexistente y conserva los importes 2ms
+
+ Test Files  1 passed (1)
+      Tests  48 passed (48)
+   Start at  23:04:31
+   Duration  299ms (transform 44%, import 30%, tests 18%, worker 8%)
+
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 48.
+- Pruebas aprobadas: 48.
+- Pruebas fallidas: 0.
+- Archivos de prueba aprobados: 1.
+- Código de salida real de npm: 0.
+- Fallos intermedios de implementación: ninguno.
+
+### Interpretación y decisiones técnicas
+
+Las cuarenta y ocho pruebas aprobaron después de incorporar únicamente las validaciones pendientes. Se añadió comprobación de ID único, nombre no vacío, precio numérico y finito, cantidad entera positiva al agregar y descuento numérico y finito dentro del rango. Todas las validaciones ocurren antes de modificar el estado.
+
+## Instrucción 04-C — REFACTOR (antes)
+
+- Fecha: 2026-11-29 23:04:44 -05:00.
+- Commit base: `6ed0801eda81a95d2952bf243959eae840a90c80`.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Anonimización: únicamente las rutas personales de esta nueva salida se sustituyen por `[RUTA_PROYECTO]`.
+- Salida original: resguardada fuera del repositorio como `instruccion04-c-refactor-antes-original-20261129-230444.txt` (SHA-256 `02788F019AE0AAFBD7AA6F8024872AFCAE7AE58B6D0F556A065FB104746961B9`).
+
+### Salida completa de Vitest
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-03: acepta un producto con precio cero y aporta cero al subtotal 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-04: rechaza un ID duplicado y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre vacío y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre compuesto solo por espacios y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio cadena numérica y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio null y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 0 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida -1 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 1.5 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 2 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-10: calcula 50 como subtotal de 12.50 por cantidad 4 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-26: rechaza un precio negativo y conserva productos, descuento e importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento cadena numérica y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento null y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19 complementario: actualiza por ID un producto que no es el primero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 0 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida -1 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 1.5 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 3 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida NaN y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida Infinity y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-21: rechaza actualizar un producto inexistente y conserva los importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-22: elimina P1 y recalcula los importes únicamente con P2 1ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-23: elimina el último producto y deja subtotal y total en cero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-24: rechaza eliminar un producto inexistente y conserva los importes 0ms
+
+ Test Files  1 passed (1)
+      Tests  48 passed (48)
+   Start at  23:04:46
+   Duration  264ms (import 39%, tests 26%, transform 20%, worker 15%)
+
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 48.
+- Pruebas aprobadas: 48.
+- Pruebas fallidas: 0.
+- Archivos de prueba aprobados: 1.
+- Código de salida real de npm: 0.
+
+### Interpretación
+
+El comportamiento GREEN permanecía estable antes de extraer la validación de cantidad. Esta ejecución establece la referencia para comprobar que la refactorización no altera reglas, mensajes ni resultados observables.
+
+## Instrucción 04-C — REFACTOR (después)
+
+- Fecha: 2026-11-29 23:05:08 -05:00.
+- Commit base: `6ed0801eda81a95d2952bf243959eae840a90c80`.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Anonimización: únicamente las rutas personales de esta nueva salida se sustituyen por `[RUTA_PROYECTO]`.
+- Salida original: resguardada fuera del repositorio como `instruccion04-c-refactor-despues-original-20261129-230508.txt` (SHA-256 `01B51F6F05992539D65497926F79D58B29F6026E7DB46D0934FBF0A39558919C`).
+
+### Salida completa de Vitest
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-03: acepta un producto con precio cero y aporta cero al subtotal 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-04: rechaza un ID duplicado y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre vacío y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre compuesto solo por espacios y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio cadena numérica y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio null y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 0 y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida -1 y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 1.5 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 2 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-10: calcula 50 como subtotal de 12.50 por cantidad 4 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-26: rechaza un precio negativo y conserva productos, descuento e importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento cadena numérica y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento null y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19 complementario: actualiza por ID un producto que no es el primero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 0 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida -1 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 1.5 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 3 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida NaN y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida Infinity y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-21: rechaza actualizar un producto inexistente y conserva los importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-22: elimina P1 y recalcula los importes únicamente con P2 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-23: elimina el último producto y deja subtotal y total en cero 1ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-24: rechaza eliminar un producto inexistente y conserva los importes 0ms
+
+ Test Files  1 passed (1)
+      Tests  48 passed (48)
+   Start at  23:05:10
+   Duration  382ms (transform 42%, import 29%, tests 19%, worker 9%)
+
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 48.
+- Pruebas aprobadas: 48.
+- Pruebas fallidas: 0.
+- Archivos de prueba aprobados: 1.
+- Código de salida real de npm: 0.
+
+### Descripción y comparación
+
+Se extrajo exclusivamente `#validarCantidad(cantidad)` y se reutilizó en `actualizarCantidad()` y `#validarProducto()`. La condición `!Number.isInteger(cantidad) || cantidad <= 0` y el mensaje `Cantidad inválida` permanecen intactos. Las 48 pruebas aprobaron antes y después, por lo que no se detectaron regresiones.
+
+## Instrucción 04-D — Cobertura final
+
+- Fecha: 2026-11-29 23:05:23 -05:00.
+- Commit base: `6ed0801eda81a95d2952bf243959eae840a90c80`.
+- Comando: `npm.cmd run coverage`.
+- Anonimización: únicamente las rutas personales de esta nueva salida se sustituyen por `[RUTA_PROYECTO]`.
+- Salida original: resguardada fuera del repositorio como `instruccion04-d-cobertura-final-original-20261129-230523.txt` (SHA-256 `F015935CC6B4E357F55EACBCDA9844EE948DCA1A73872DE3CA3A9B37C95459E9`).
+
+### Salida completa de Vitest y V8
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 coverage
+> vitest run --coverage --coverage.provider=v8 --coverage.include=src/**
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  48 passed (48)
+   Start at  23:05:25
+   Duration  417ms (worker 48%, tests 21%, import 18%, transform 9%, environment 4%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+No files with missing coverage.
+1 file fully covered.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 36/36 )
+Branches     : 100% ( 27/27 )
+Functions    : 100% ( 13/13 )
+Lines        : 100% ( 36/36 )
+================================================================================
+```
+
+### Resultado
+
+- Archivos de prueba aprobados: 1.
+- Pruebas ejecutadas: 48.
+- Pruebas aprobadas: 48.
+- Pruebas fallidas: 0.
+- Código de salida real de npm: 0.
+- Sentencias: 100 % (36/36).
+- Ramas: 100 % (27/27).
+- Funciones: 100 % (13/13).
+- Líneas: 100 % (36/36).
+- Líneas no cubiertas: ninguna.
+- Ramas instrumentadas no cubiertas: ninguna.
+
+### Comparación e interpretación
+
+La cobertura inicial y final mantienen 100 % en las cuatro métricas. El universo instrumentado aumentó de 30 a 36 sentencias, de 18 a 27 ramas, de 11 a 13 funciones y de 30 a 36 líneas. El reporte final contiene únicamente `src/carrito.js`. El 100 % estructural no elimina las limitaciones generales de precisión binaria ni el riesgo de almacenar referencias externas, que permanecen fuera del alcance funcional autorizado.
+
+
+## Cierre de la Instrucción 04 — CP-27 RED
+
+- Fecha: 2026-11-29.
+- Commit base: 6ed0801eda81a95d2952bf243959eae840a90c80.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Original externo: `cierre04-cp27-red-original-20261129-231607.txt`.
+- SHA-256 del original: `46CD3FEDE4CBF8DDA5A9B6BBCB25241C2D64C92A759DB435904029B3B7B7D1EF`.
+- Anonimización: las rutas personales se sustituyeron por `[RUTA_PROYECTO]`; se normalizaron únicamente espacios finales de la salida versionable. El original permanece intacto fuera del repositorio.
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 2ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-03: acepta un producto con precio cero y aporta cero al subtotal 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-04: rechaza un ID duplicado y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre vacío y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre compuesto solo por espacios y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio NaN y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio cadena numérica y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio null y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 0 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida -1 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 1.5 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 2 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-10: calcula 50 como subtotal de 12.50 por cantidad 4 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID null e identifica el ID 10ms
+   → expected [Function agregarProducto] to throw an error
+ × tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID compuesto solo por espacios e identifica el ID 1ms
+   → expected [Function agregarProducto] to throw an error
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-26: rechaza un precio negativo y conserva productos, descuento e importes 2ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento cadena numérica y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento null y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19 complementario: actualiza por ID un producto que no es el primero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 0 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida -1 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 1.5 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 3 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida NaN y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida Infinity y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-21: rechaza actualizar un producto inexistente y conserva los importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-22: elimina P1 y recalcula los importes únicamente con P2 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-23: elimina el último producto y deja subtotal y total en cero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-24: rechaza eliminar un producto inexistente y conserva los importes 0ms
+npm.cmd :
+En línea: 2 Carácter: 252
++ ... iginal-$stamp.txt"; & npm.cmd test -- --reporter=verbose 2>&1 | Tee-O ...
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID
+null e identifica el ID
+ FAIL  tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID
+compuesto solo por espacios e identifica el ID
+AssertionError: expected [Function agregarProducto] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:206:29
+    204|
+    205|     // Assert
+    206|     expect(agregarProducto).toThrow(/\bID\b/i);
+       |                             ^
+    207|     expect(carrito.calcularSubtotal()).toBe(subtotalAnterior);
+    208|     expect(carrito.calcularTotal()).toBe(totalAnterior);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 48 passed (50)
+   Start at  23:16:09
+   Duration  315ms (transform 41%, tests 29%, import 25%, worker 5%)
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 50.
+- Pruebas aprobadas: 48.
+- Pruebas fallidas: 2.
+- Código de salida real: 1.
+- Interpretación: CP-27 detectó que `null` y una cadena compuesta solo por espacios todavía eran aceptados como ID. Las 48 pruebas previas permanecieron en verde y no se observaron regresiones.
+
+
+## Cierre de la Instrucción 04 — CP-27 GREEN
+
+- Fecha: 2026-11-29.
+- Commit base: 6ed0801eda81a95d2952bf243959eae840a90c80.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Original externo: `cierre04-cp27-green-original-20261129-231703.txt`.
+- SHA-256: `11B22EDB196E6BD33B6669B7B28B315674EB0B8B58EA2ED0FDECA97A5DF736CC`.
+- Anonimización: rutas personales sustituidas por `[RUTA_PROYECTO]`; original intacto fuera del repositorio.
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 3ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-03: acepta un producto con precio cero y aporta cero al subtotal 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-04: rechaza un ID duplicado y conserva el estado anterior 2ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre vacío y conserva el estado anterior 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-05: rechaza un nombre compuesto solo por espacios y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio cadena numérica y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-07: rechaza el precio null y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 0 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida -1 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 1.5 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida 2 y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza la cantidad inválida Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-10: calcula 50 como subtotal de 12.50 por cantidad 4 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID null e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID compuesto solo por espacios e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-26: rechaza un precio negativo y conserva productos, descuento e importes 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento NaN y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento Infinity y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento cadena numérica y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-18: rechaza el descuento null y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19: actualiza la cantidad de 2 a 5 y calcula un subtotal de 15 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-19 complementario: actualiza por ID un producto que no es el primero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 0 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida -1 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 1.5 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida 3 y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida NaN y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-20: rechaza la cantidad inválida Infinity y conserva los importes anteriores 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-21: rechaza actualizar un producto inexistente y conserva los importes 1ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-22: elimina P1 y recalcula los importes únicamente con P2 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-23: elimina el último producto y deja subtotal y total en cero 0ms
+ ✓ tests/carrito.test.js > Ciclo 3: actualización y eliminación de productos > CP-24: rechaza eliminar un producto inexistente y conserva los importes 0ms
+
+ Test Files  1 passed (1)
+      Tests  50 passed (50)
+   Start at  23:17:04
+   Duration  321ms (transform 42%, import 32%, tests 17%, worker 8%)
+```
+
+### Resultado
+
+- Pruebas ejecutadas y aprobadas: 50.
+- Pruebas fallidas: 0.
+- Código de salida real: 0.
+- Decisión técnica: se amplió exclusivamente la validación del ID para rechazar `null` y cadenas cuyo `trim()` queda vacío, manteniendo válidos los identificadores no textuales y sin alterar otras reglas.
+
+## Cierre de la Instrucción 04 — Cobertura actualizada
+
+- Fecha: 2026-11-29.
+- Commit base: 6ed0801eda81a95d2952bf243959eae840a90c80.
+- Comando: `npm.cmd run coverage`.
+- Original externo: `cierre04-cobertura-actualizada-original-20261129-231705.txt`.
+- SHA-256: `C5188E58391232E005B00A0A8C563EA456169168380385680B9994E63B1B7578`.
+- Anonimización: rutas personales sustituidas por `[RUTA_PROYECTO]`; original intacto fuera del repositorio.
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 coverage
+> vitest run --coverage --coverage.provider=v8 --coverage.include=src/**
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  50 passed (50)
+   Start at  23:17:06
+   Duration  368ms (worker 34%, import 29%, tests 20%, transform 16%, environment 1%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+No files with missing coverage.
+1 file fully covered.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 36/36 )
+Branches     : 100% ( 29/29 )
+Functions    : 100% ( 13/13 )
+Lines        : 100% ( 36/36 )
+================================================================================
+```
+
+### Resultado
+
+- Pruebas ejecutadas y aprobadas: 50.
+- Código de salida real: 0.
+- Sentencias: 100 % (36/36).
+- Ramas: 100 % (29/29).
+- Funciones: 100 % (13/13).
+- Líneas: 100 % (36/36).
+- Comparación: se conserva el 100 % de las cuatro métricas; las ramas instrumentadas aumentaron de 27 a 29 por la validación final de CP-27.

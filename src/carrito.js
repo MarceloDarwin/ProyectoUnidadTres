@@ -17,7 +17,12 @@ export class Carrito {
   }
 
   aplicarDescuento(porcentaje) {
-    if (porcentaje < 0 || porcentaje > 100) {
+    if (
+      typeof porcentaje !== 'number' ||
+      !Number.isFinite(porcentaje) ||
+      porcentaje < 0 ||
+      porcentaje > 100
+    ) {
       throw new Error('Descuento inválido');
     }
 
@@ -33,9 +38,7 @@ export class Carrito {
   actualizarCantidad(id, cantidad) {
     const indice = this.#buscarIndiceProducto(id);
 
-    if (!Number.isInteger(cantidad) || cantidad <= 0) {
-      throw new Error('Cantidad inválida');
-    }
+    this.#validarCantidad(cantidad);
 
     this.#productos[indice].cantidad = cantidad;
   }
@@ -62,17 +65,41 @@ export class Carrito {
     return Math.round((valor + Number.EPSILON) * 100) / 100;
   }
 
+  #validarCantidad(cantidad) {
+    if (!Number.isInteger(cantidad) || cantidad <= 0) {
+      throw new Error('Cantidad inválida');
+    }
+  }
+
   #validarProducto(producto) {
-    if (producto.id === undefined || producto.id === '') {
+    if (
+      producto.id === undefined ||
+      producto.id === null ||
+      (typeof producto.id === 'string' && producto.id.trim() === '')
+    ) {
       throw new Error('ID inválido');
     }
 
-    if (producto.precio < 0) {
+    const idDuplicado = this.#productos.some(
+      (productoAlmacenado) => productoAlmacenado.id === producto.id,
+    );
+
+    if (idDuplicado) {
+      throw new Error('ID duplicado');
+    }
+
+    if (typeof producto.nombre !== 'string' || producto.nombre.trim() === '') {
+      throw new Error('Nombre inválido');
+    }
+
+    if (
+      typeof producto.precio !== 'number' ||
+      !Number.isFinite(producto.precio) ||
+      producto.precio < 0
+    ) {
       throw new Error('Precio inválido');
     }
 
-    if (producto.cantidad === 0) {
-      throw new Error('Cantidad inválida');
-    }
+    this.#validarCantidad(producto.cantidad);
   }
 }
