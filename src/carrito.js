@@ -1,5 +1,6 @@
 export class Carrito {
   #productos = [];
+  #descuento = 0;
 
   agregarProducto(producto) {
     this.#validarProducto(producto);
@@ -15,9 +16,19 @@ export class Carrito {
     return Math.round((subtotal + Number.EPSILON) * 100) / 100;
   }
 
-  aplicarDescuento(porcentaje) {}
+  aplicarDescuento(porcentaje) {
+    if (porcentaje < 0 || porcentaje > 100) {
+      throw new Error('Descuento inválido');
+    }
 
-  calcularTotal() {}
+    this.#descuento = porcentaje;
+  }
+
+  calcularTotal() {
+    const total = this.calcularSubtotal() * (1 - this.#descuento / 100);
+
+    return Math.round((total + Number.EPSILON) * 100) / 100;
+  }
 
   #validarProducto(producto) {
     if (producto.id === undefined || producto.id === '') {

@@ -742,3 +742,65 @@ undefined
 ### Interpretación
 
 Las ocho pruebas del ciclo 1 permanecen aprobadas, por lo que no se detectan regresiones. Las nueve pruebas nuevas fallan por las razones esperadas de RED: `calcularTotal()` todavía devuelve `undefined` y `aplicarDescuento()` aún no valida ni conserva un descuento. No existen errores de importación, sintaxis, configuración o dependencias.
+
+## Ciclo 2 — GREEN
+
+- Fecha: 2026-11-29 22:08:15 -05:00.
+- Commit base: `a5b5d60b682cbb6ff1aa28e285c490e70f46cdeb`.
+- Comando: `npm.cmd test -- --reporter=verbose`.
+- Anonimización: únicamente las rutas personales de esta nueva salida se sustituyen por `[RUTA_PROYECTO]`; la salida original se resguarda fuera del repositorio.
+
+### Salida completa de Vitest
+
+```text
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 [RUTA_PROYECTO]
+
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-01: calcula 5.00 al agregar un producto de 2.50 con cantidad 2 2ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-02: acumula un subtotal de 8.75 al agregar dos productos 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-06: rechaza un producto con precio negativo e identifica el precio 1ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-08: rechaza una cantidad igual a cero e identifica la cantidad 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-09 parcial: devuelve cero como subtotal de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-11: redondea a 1.01 un subtotal calculado a partir de 1.005 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto sin ID e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 1: agregar productos y calcular el subtotal > CP-27: rechaza un producto con ID vacío e identifica el ID 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-09 restante: devuelve cero como total de un carrito vacío 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-12: calcula 19.99 como total sin descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-13: calcula 17.99 al aplicar 10 % de descuento sobre 19.99 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-14: mantiene un total de 25 al aplicar 0 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-15: devuelve cero al aplicar 100 % de descuento 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-16: reemplaza 10 % por 20 % y calcula un total de 40 sobre 50 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento -0.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-17: rechaza el descuento 100.01 % y conserva el estado anterior 0ms
+ ✓ tests/carrito.test.js > Ciclo 2: descuentos y cálculo del total > CP-25: calcula 6.67 al aplicar 33.33 % de descuento sobre 10 0ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  22:08:43
+   Duration  201ms (transform 48%, import 30%, tests 12%, worker 10%)
+```
+
+### Resultado
+
+- Pruebas ejecutadas: 17.
+- Pruebas aprobadas: 17.
+- Pruebas fallidas: 0.
+- Archivos de prueba aprobados: 1.
+- Código de salida real de npm: 0.
+- Fallos intermedios: ninguno.
+
+### Interpretación
+
+Las diecisiete pruebas aprobaron sin errores de importación, sintaxis, configuración o dependencias. La implementación satisface los comportamientos autorizados del ciclo 2 GREEN y conserva los del ciclo 1.
+
+### Decisiones técnicas
+
+- El descuento se almacena en un atributo privado inicializado en cero.
+- El rango se valida antes de asignar el nuevo porcentaje, por lo que un valor rechazado no modifica el estado anterior.
+- Cada asignación válida reemplaza directamente el descuento previo.
+- `calcularTotal()` reutiliza `calcularSubtotal()`, aplica el porcentaje vigente y redondea a dos decimales con el mismo criterio de `Number.EPSILON`.
+- No se incorporaron las validaciones de tipo o finitud correspondientes a CP-18.
