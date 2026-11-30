@@ -13,7 +13,7 @@ export class Carrito {
       0,
     );
 
-    return Math.round((subtotal + Number.EPSILON) * 100) / 100;
+    return this.#redondearImporte(subtotal);
   }
 
   aplicarDescuento(porcentaje) {
@@ -27,7 +27,11 @@ export class Carrito {
   calcularTotal() {
     const total = this.calcularSubtotal() * (1 - this.#descuento / 100);
 
-    return Math.round((total + Number.EPSILON) * 100) / 100;
+    return this.#redondearImporte(total);
+  }
+
+  #redondearImporte(valor) {
+    return Math.round((valor + Number.EPSILON) * 100) / 100;
   }
 
   #validarProducto(producto) {
